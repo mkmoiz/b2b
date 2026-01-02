@@ -406,7 +406,11 @@ export const TrainerDashboard = () => {
         }
       };
 
-      const razorpay = new window.Razorpay(options);
+      const RazorpayCtor = window.Razorpay;
+      if (!RazorpayCtor) {
+        throw new Error("Razorpay failed to initialize. Please refresh and try again.");
+      }
+      const razorpay = new RazorpayCtor(options);
       razorpay.on("payment.failed", (response) => {
         setOrderError(response?.error?.description || "Payment failed");
         setPlacingOrder(false);
