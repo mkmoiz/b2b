@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Urbanist:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f6f2eb;
+    --text: #0b0f15;
+    --muted: #5b6475;
+    --card: rgba(255, 255, 255, 0.85);
+    --card-alt: #f7f7fb;
+    --stroke: rgba(15, 23, 42, 0.12);
+    --shadow: 0 30px 70px rgba(12, 16, 24, 0.18);
+    --ease: cubic-bezier(0.78, 0, 0.2, 1);
+  }
+
+  .dark {
+    --bg: #070b12;
+    --text: #f8fafc;
+    --muted: #a2acbf;
+    --card: rgba(12, 16, 24, 0.72);
+    --card-alt: rgba(12, 16, 24, 0.85);
+    --stroke: rgba(148, 163, 184, 0.2);
+    --shadow: 0 40px 90px rgba(3, 6, 14, 0.6);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Sora", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Urbanist", "Sora", sans-serif;
+  }
+}
+
+@layer utilities {
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+  }
+
+  .fade-up {
+    animation: fade-up 700ms var(--ease) both;
+  }
+
+  .float-slow {
+    animation: float-slow 12s var(--ease) infinite alternate;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-slow {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(20px) scale(1.08);
+  }
+}
